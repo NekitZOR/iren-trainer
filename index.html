@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ru">
 <head>
 <meta charset="utf-8">
@@ -284,6 +284,8 @@ details.card[open]>summary::after{transform:rotate(225deg) translateY(-2px)}
   .ring{width:148px;height:148px}
   .ring-in b{font-size:33px}
   .brand small{display:none}
+  .foot{gap:6px}
+  .foot [aria-hidden]{display:none}
 }
 </style>
 </head>
@@ -565,7 +567,7 @@ async function seed(){const bin=await seedBytes();if(!bin)return[];return JSON.p
  paintTheme();
  S.tests=await dbAll();let f='';try{f=localStorage.getItem('iren_seed')||''}catch(e){}
  if(f!=SEED_ID||!S.tests.length){try{let k=0;for(const t of await seed())if(!S.tests.some(x=>x.name==t.name)){S.tests.push(t);await dbPut(t);k++}
-  if(k)S.msg='Встроенные тесты загружены: '+k;try{localStorage.setItem('iren_seed',SEED_ID)}catch(e){}}catch(e){}}
+  try{localStorage.setItem('iren_seed',SEED_ID)}catch(e){}}catch(e){}}
  S.tests.sort((a,b)=>a.name.localeCompare(b.name,'ru'));home()})();
 
 
